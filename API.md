@@ -622,13 +622,19 @@ As stated at the beginning of the document, `--ignore` parameter is an alias for
 
 ## Linting
 
-**lab** uses a shareable [eslint](http://eslint.org/) plugin containing a recommended config and several **hapi** specific linting rules. If you want to extend the default linter you must:
+**lab** uses [ESLint](https://eslint.org/) with the module configuration from `@hapi/eslint-plugin` when your project has no ESLint flat configuration.
 
-1. Add `@hapi/eslint-plugin` as a dependency in your `package.json`.
+To customize linting while keeping the default rules, install `@hapi/eslint-plugin` as a development dependency and create an `eslint.config.mjs` file:
 
-2. In your project's eslint configuration, add `"extends": "plugin:@hapi/recommended"`.
+```javascript
+import HapiPlugin from '@hapi/eslint-plugin';
 
-Your project's eslint configuration will now extend the default **lab** configuration.
+export default [
+    ...HapiPlugin.configs.module
+];
+```
+
+Add your overrides after `HapiPlugin.configs.module` so they take precedence.
 
 ### Ignoring files in linting
 
